@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Penjagaan pergigian bagi golongan berkeperluan khas</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Bricolage";src:url("assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%}
+:root{--navy:#101a3a;--yellow:#ffcf3f;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Bricolage",sans-serif;font-weight:800;font-stretch:75%;color:var(--white)}
+.lyr{position:absolute;inset:0;width:1080px;height:1920px}
+.cam{transform-origin:47% 44%}
+video{display:block;object-fit:cover}
+#dim{background:linear-gradient(180deg,rgba(16,26,58,.9) 0%,rgba(16,26,58,.62) 42%,rgba(16,26,58,.12) 72%,rgba(16,26,58,.4) 100%)}
+.hook{position:absolute;left:0;width:1080px;text-align:center;line-height:.8;letter-spacing:-.02em;text-transform:uppercase}
+#h1{top:236px;font-size:262px}
+#h2{top:452px;font-size:392px;color:var(--yellow)}
+#tooth{position:absolute;left:360px;top:190px;width:360px;height:400px;overflow:visible}
+#brush{position:absolute;left:250px;top:280px;width:560px;height:130px;overflow:visible}
+.star{position:absolute;overflow:visible} .star path{fill:var(--yellow)}
+#arc{position:absolute;left:0;top:0;width:1080px;height:1000px;overflow:visible}
+.disc{position:absolute;width:176px;height:176px;border-radius:50%;background:var(--white);display:grid;place-items:center}
+.disc svg{width:108px;height:108px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{position:absolute;left:60px;width:960px;top:1125px;text-align:center;line-height:.95;text-shadow:0 4px 0 rgba(16,26,58,.9),0 0 28px rgba(16,26,58,.85)}
+.cap .sm{display:block;font-size:92px;font-stretch:88%;letter-spacing:-.01em}
+.cap .lg{display:block;font-size:164px;text-transform:uppercase;letter-spacing:-.02em;line-height:.88;margin-top:10px}
+.w{display:inline-block}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="4.9" data-fps="30" data-width="1080" data-height="1920">
+<div class="lyr cam"><video id="klip" class="lyr" src="assets/klip.mp4" muted playsinline data-start="0" data-duration="4.9" data-track-index="0"></video></div>
+<div class="lyr" id="dim"></div>
+<div class="lyr" id="belakang" data-layout-allow-overflow>
+<div class="hook" id="h1">Tahukah</div>
+<div class="hook" id="h2">anda?</div>
+<svg id="arc" viewBox="0 0 1080 1000"><path id="arcp" d="M158 640C190 250 400 250 540 330C680 250 890 250 922 640" fill="none" stroke="#ffcf3f" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+<svg id="tooth" viewBox="0 0 180 200"><path d="M90 34C74 16 14 8 12 66C11 96 30 108 36 142C40 168 44 190 58 190C76 190 70 130 90 130C110 130 104 190 122 190C136 190 140 168 144 142C150 108 169 96 168 66C166 8 106 16 90 34Z" fill="#fff" stroke="#101a3a" stroke-width="7" stroke-linejoin="round"/><path d="M34 74C32 50 44 40 58 40" fill="none" stroke="#8fd0ee" stroke-width="9" stroke-linecap="round"/></svg>
+<svg id="brush" viewBox="0 0 560 130"><rect x="4" y="14" width="552" height="44" rx="22" fill="#ffcf3f" stroke="#101a3a" stroke-width="8"/><path d="M28 60V116H176V60" fill="#8fd0ee" stroke="#101a3a" stroke-width="8" stroke-linejoin="round"/><path d="M65 64V110M102 64V110M139 64V110" stroke="#101a3a" stroke-width="6"/></svg>
+<svg class="star" id="s1" viewBox="-50 -50 100 100" style="left:324.0px;top:214.0px;width:96px;height:96px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<svg class="star" id="s2" viewBox="-50 -50 100 100" style="left:664.0px;top:270.0px;width:120px;height:120px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<svg class="star" id="s3" viewBox="-50 -50 100 100" style="left:661.0px;top:183.0px;width:58px;height:58px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<svg class="star" id="s4" viewBox="-50 -50 100 100" style="left:357.0px;top:473.0px;width:54px;height:54px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<div class="disc" id="d1" style="left:70px;top:552px"><svg viewBox="0 0 24 24"> <path d="M13.76 17.5a5 5 0 0 0-6.88-6" /> <path d="M18 19v-5.78a1 1 0 0 0-1.196-.98L13 13" /> <path d="M4.24 14.5a5 5 0 0 0 6.88 6" /> <path d="m5 8 2.527-2.527a1 1 0 0 1 1.091-.215l4.802 2a.5.5 0 0 1 .215.753L11.14 11.5" /> <circle cx="16" cy="4" r="1" fill="currentColor" /> </svg></div>
+<div class="disc" id="d2" style="left:212px;top:284px"><svg viewBox="0 0 24 24"> <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /> </svg></div>
+<div class="disc" id="d3" style="left:692px;top:284px"><svg viewBox="0 0 24 24"> <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg></div>
+<div class="disc" id="d4" style="left:834px;top:552px"><svg viewBox="0 0 24 24"> <path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /> </svg></div>
+</div>
+<div class="lyr cam"><video id="subjek" class="lyr" src="assets/subjek.webm" muted playsinline data-start="0" data-duration="4.9" data-track-index="1"></video></div>
+<div class="cap" id="c1" data-track-kind="captions"><span class="sm"><span class="w" id="w1">cara</span> <span class="w" id="w2">penjagaan</span></span><span class="lg"><span class="w" id="w3">pergigian</span></span></div>
+<div class="cap" id="c2" data-track-kind="captions"><span class="sm"><span class="w" id="w4">bagi</span> <span class="w" id="w5">golongan</span></span><span class="lg"><span class="w" id="w6">berkeperluan</span></span><span class="lg"><span class="w" id="w7">khas?</span></span></div>
+<audio id="suara" src="assets/suara.wav" data-start="0" data-duration="4.9" data-track-index="2" data-volume="0.8"></audio>
+<audio id="sfx1" src="assets/sfx/whoosh.wav" data-start="0" data-duration="0.55" data-track-index="10" data-volume="0.38"></audio>
+<audio id="sfx2" src="assets/sfx/impak.wav" data-start="0.12" data-duration="0.7" data-track-index="11" data-volume="0.41"></audio>
+<audio id="sfx3" src="assets/sfx/impak.wav" data-start="0.58" data-duration="0.7" data-track-index="12" data-volume="0.45"></audio>
+<audio id="sfx4" src="assets/sfx/swish.wav" data-start="1.24" data-duration="0.32" data-track-index="13" data-volume="0.3"></audio>
+<audio id="sfx5" src="assets/sfx/pop1.wav" data-start="1.42" data-duration="0.22" data-track-index="14" data-volume="0.3"></audio>
+<audio id="sfx6" src="assets/sfx/swish.wav" data-start="1.9" data-duration="0.32" data-track-index="15" data-volume="0.34"></audio>
+<audio id="sfx7" src="assets/sfx/kilau.wav" data-start="2.12" data-duration="1.5" data-track-index="16" data-volume="0.3"></audio>
+<audio id="sfx8" src="assets/sfx/pop1.wav" data-start="2.72" data-duration="0.22" data-track-index="17" data-volume="0.32"></audio>
+<audio id="sfx9" src="assets/sfx/pop2.wav" data-start="2.88" data-duration="0.22" data-track-index="18" data-volume="0.32"></audio>
+<audio id="sfx10" src="assets/sfx/pop3.wav" data-start="3.04" data-duration="0.22" data-track-index="19" data-volume="0.32"></audio>
+<audio id="sfx11" src="assets/sfx/pop4.wav" data-start="3.2" data-duration="0.22" data-track-index="20" data-volume="0.32"></audio>
+<audio id="sfx12" src="assets/sfx/impak.wav" data-start="3.74" data-duration="0.7" data-track-index="21" data-volume="0.34"></audio>
+<audio id="sfx13" src="assets/sfx/kilau.wav" data-start="4.0" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const Y="#ffcf3f",W="#ffffff";
+// kamera
+tl.fromTo(".cam",{scale:1.42},{scale:1.1,duration:.5,ease:"expo.out"},0)
+  .to(".cam",{scale:1.14,duration:.9,ease:"none"},.5)
+  .to(".cam",{scale:1.24,duration:.3,ease:"expo.out"},1.9)
+  .to(".cam",{scale:1.1,duration:.45,ease:"power3.inOut"},2.45)
+  .to(".cam",{scale:1.13,duration:.84,ease:"none"},2.9)
+  .to(".cam",{scale:1.2,duration:.25,ease:"expo.out"},3.74)
+  .to(".cam",{scale:1.23,duration:.91,ease:"none"},3.99);
+// hook
+tl.fromTo("#h1",{y:-40,scale:1.35,opacity:1},{y:0,scale:1,opacity:1,duration:.26,ease:"expo.out"},0)
+  .fromTo("#h2",{y:260,opacity:0},{y:0,opacity:1,duration:.3,ease:"back.out(1.8)"},.54)
+  .to("#h1",{y:-620,duration:.26,ease:"power3.in"},1.18)
+  .to("#h2",{y:-900,duration:.28,ease:"power3.in"},1.2);
+// gigi + berus
+tl.fromTo("#tooth",{scale:0,rotation:-25,transformOrigin:"50% 60%"},{scale:1,rotation:0,duration:.38,ease:"back.out(1.9)"},1.42)
+  .fromTo("#brush",{x:900,rotation:-8},{x:0,rotation:-8,duration:.22,ease:"power3.out"},1.8)
+  .to("#brush",{x:70,duration:.09,ease:"sine.inOut",yoyo:true,repeat:3},2.02)
+  .to("#brush",{x:1000,duration:.22,ease:"power3.in"},2.38)
+  .to("#tooth",{rotation:4,duration:.09,ease:"sine.inOut",yoyo:true,repeat:3},2.02);
+["#s1","#s2","#s3","#s4"].forEach((s,i)=>{
+  tl.fromTo(s,{scale:0,rotation:-60},{scale:1,rotation:0,duration:.24,ease:"back.out(2.5)"},2.12+i*.055)
+    .to(s,{scale:0,duration:.14,ease:"power2.in"},2.54);
+});
+// golongan berkeperluan khas
+tl.to("#tooth",{scale:.62,y:-10,duration:.35,ease:"power3.inOut"},2.5)
+  .to("#arcp",{strokeDashoffset:0,duration:.6,ease:"power2.inOut"},2.62);
+["#d1","#d2","#d3","#d4"].forEach((d,i)=>{
+  tl.fromTo(d,{scale:0},{scale:1,duration:.32,ease:"back.out(2.2)"},2.72+i*.16)
+    .to(d,{scale:1.12,duration:.12,ease:"power2.out"},3.74+i*.04)
+    .to(d,{scale:1,duration:.3,ease:"power2.inOut"},3.86+i*.04);
+});
+tl.to("#tooth",{scale:.76,duration:.3,ease:"back.out(2)"},3.74);
+[["#s1",58,-72],["#s2",-56,-155],["#s3",10,308],["#s4",0,20]].forEach(([s,x,y],i)=>tl.set(s,{x,y},3.9).to(s,{scale:.8,duration:.28,ease:"back.out(2.5)"},4.0+i*.06));
+// kapsyen ikut sebutan
+const say=(id,t,end,key)=>{
+  tl.fromTo(id,{opacity:0,y:36,scale:.86,color:Y},{opacity:1,y:0,scale:1,duration:.15,ease:"back.out(2)"},t);
+  if(!key)tl.to(id,{color:W,duration:.08},end);
+};
+say("#w1",1.04,1.4);say("#w2",1.4,1.9);say("#w3",1.9,2.46,true);
+tl.set("#c1",{opacity:0},2.48);
+say("#w4",2.49,2.72);say("#w5",2.72,3.14);say("#w6",3.14,3.7);say("#w7",3.72,4.3,true);
+window.__timelines=window.__timelines||{};window.__timelines["root"]=tl;
+</script>
+</body>
+</html>

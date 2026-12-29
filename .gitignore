@@ -1,0 +1,11 @@
+.hyperframes/
+node_modules/
+# Rakaman peribadi: repo ini public, jangan commit wajah/suara
+assets/klip.mp4
+assets/subjek.webm
+assets/suara.wav
+output/
+assets/*.mp4
+assets/*.webm
+assets/*.wav
+assets/gambar/

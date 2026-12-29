@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Lima posisi memberus gigi pesakit, dan penutup</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Bricolage";src:url("assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%}
+:root{--navy:#101a3a;--yellow:#ffcf3f;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{width:1536px;height:1920px;overflow:hidden;background:var(--navy)}
+#root{position:relative;width:1536px;height:1920px;overflow:hidden;font-family:"Bricolage",sans-serif;font-weight:800;font-stretch:75%;color:var(--white)}
+.lyr{position:absolute;inset:0;width:1080px;height:1920px}
+.cam{transform-origin:47% 44%}
+video{display:block;object-fit:cover}
+#dim{background:linear-gradient(180deg,rgba(16,26,58,.9) 0%,rgba(16,26,58,.62) 42%,rgba(16,26,58,.12) 72%,rgba(16,26,58,.4) 100%)}
+.hook{position:absolute;left:0;width:1080px;text-align:center;line-height:.8;letter-spacing:-.02em;text-transform:uppercase}
+#h1{top:236px;font-size:262px}
+#h2{top:452px;font-size:392px;color:var(--yellow)}
+#tooth{position:absolute;left:360px;top:190px;width:360px;height:400px;overflow:visible}
+#brush{position:absolute;left:250px;top:280px;width:560px;height:130px;overflow:visible}
+.star{position:absolute;overflow:visible} .star path{fill:var(--yellow)}
+#arc{position:absolute;left:0;top:0;width:1080px;height:1000px;overflow:visible}
+.disc{position:absolute;width:176px;height:176px;border-radius:50%;background:var(--white);display:grid;place-items:center}
+.disc svg{width:108px;height:108px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{position:absolute;left:60px;width:960px;top:1125px;text-align:center;line-height:.95;text-shadow:0 4px 0 rgba(16,26,58,.9),0 0 28px rgba(16,26,58,.85)}
+.cap .sm{display:block;font-size:92px;font-stretch:88%;letter-spacing:-.01em}
+.cap .lg{display:block;font-size:164px;text-transform:uppercase;letter-spacing:-.02em;line-height:.88;margin-top:10px}
+.w{display:inline-block}
+#h3{top:300px;font-size:262px;color:var(--yellow)}
+.tanya{position:absolute;font-size:300px;line-height:1;color:var(--white)}
+#q1{left:70px;top:560px} #q2{right:80px;top:560px}
+.org{width:210px;height:210px} .org svg{width:132px;height:132px} #o2{background:var(--yellow)}
+#perisai{position:absolute;left:350px;top:180px;width:380px;height:440px;overflow:visible}
+.kad{position:absolute;top:235px;width:300px;height:340px;border-radius:44px;background:var(--white);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.kad svg{width:168px;height:168px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kad span{font-size:74px;line-height:1;letter-spacing:-.01em}
+.box .sm{font-size:80px} .box .lg{font-size:140px;margin-top:14px;line-height:1}
+.box .w{background:var(--navy);padding:2px 26px 12px;border-radius:24px;text-shadow:none}
+.box .lg .w{padding:0 30px 16px;line-height:.98}
+#v2{top:215px;font-size:470px;color:var(--yellow)}
+#m0{top:150px;font-size:96px;font-stretch:88%;text-transform:none;line-height:1} #m1{top:262px;font-size:222px} #m2{top:462px;font-size:248px;color:var(--yellow)}
+#tooth2{position:absolute;left:380px;top:205px;width:320px;height:356px;overflow:visible}
+#brush2{position:absolute;left:260px;top:285px;width:560px;height:130px;overflow:visible}
+.kb{width:430px} .kb span{font-size:78px} .kb img{display:block;width:402px;height:214px;object-fit:cover;object-position:50% 80%;border-radius:32px}
+.gam{position:absolute;padding:14px;background:var(--white);border-radius:44px} .gam img,.rek img{display:block;width:100%;height:100%;object-fit:cover;border-radius:32px}
+.no{position:absolute;left:390px;top:230px;width:300px;height:300px;border-radius:50%;background:var(--yellow);color:var(--navy);border:12px solid var(--navy);font-size:220px;line-height:260px;text-align:center}
+.rek{position:absolute;width:460px;height:267px;padding:10px;background:var(--white);border-radius:36px} .rek img{border-radius:28px}
+.rek b{position:absolute;left:-40px;top:-40px;width:84px;height:84px;border-radius:50%;background:var(--yellow);color:var(--navy);border:6px solid var(--navy);font-size:60px;line-height:68px;text-align:center}
+#wipe{position:absolute;left:-200px;top:-60px;width:1480px;height:2040px;background:var(--yellow);border-left:70px solid var(--navy);border-right:70px solid var(--navy)}
+
+#t5{top:70px;font-size:430px;color:var(--yellow)} #t6{top:425px;font-size:214px}
+.rk{width:468px;height:auto} .rk img{height:auto}
+.kb svg{width:176px;height:176px} #ingat{top:300px;font-size:300px;color:var(--yellow)}
+#hati{position:absolute;left:400px;top:270px;width:280px;height:280px;border-radius:50%;background:var(--yellow);display:grid;place-items:center}
+#hati svg{width:180px;height:180px;fill:none;stroke:var(--navy);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#rlatar{background:rgba(16,26,58,.93)} #rt{top:230px;font-size:150px;color:var(--yellow);line-height:1}
+#akhir{background:var(--navy)}
+#tooth9{position:absolute;left:350px;top:360px;width:380px;height:424px;overflow:visible}
+#e1{top:880px;font-size:190px} #e2{top:1060px;font-size:268px;color:var(--yellow)}
+#e3{top:1310px;font-size:92px;font-stretch:88%;text-transform:none;line-height:1}
+#tutup{position:absolute;left:-228px;top:0;width:1536px;height:1920px;background:var(--yellow);opacity:0}
+#stage{position:absolute;left:228px;top:0;width:1080px;height:1920px}
+#klip,#dim,#rlatar{left:-228px;right:auto;width:1536px} #akhir{box-shadow:-228px 0 0 var(--navy),228px 0 0 var(--navy)}
+#wipe::before,#wipe::after{content:"";position:absolute;top:0;width:700px;height:100%;background:var(--yellow);display:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="44.4" data-fps="30" data-width="1536" data-height="1920">
+<div id="stage">
+<div class="lyr cam"><video id="klip" class="lyr" src="assets/w2.mp4" muted playsinline data-start="0" data-duration="44.4" data-track-index="0"></video></div>
+<div class="lyr" id="dim"></div>
+<div class="lyr" id="belakang" data-layout-allow-overflow>
+<div class="hook" id="t5">5</div><div class="hook" id="t6">Posisi khas</div>
+<div class="gam" id="g1" style="left:164px;top:128px;width:780px;height:457px"><img src="assets/gambar/pos1.jpg" alt=""></div><div class="no" id="no1">1</div>
+<div class="gam" id="g2" style="left:140px;top:150px;width:828px;height:410px"><img src="assets/gambar/pos2.jpg" alt=""></div><div class="no" id="no2">2</div>
+<div class="gam" id="g3" style="left:140px;top:150px;width:828px;height:406px"><img src="assets/gambar/pos3.jpg" alt=""></div><div class="no" id="no3">3</div>
+<div class="gam" id="g4" style="left:140px;top:150px;width:828px;height:414px"><img src="assets/gambar/pos4.jpg" alt=""></div><div class="no" id="no4">4</div>
+<div class="gam" id="g5" style="left:140px;top:150px;width:828px;height:430px"><img src="assets/gambar/pos5.jpg" alt=""></div><div class="no" id="no5">5</div>
+<div class="kad kb" id="p1" style="left:90px"><svg viewBox="0 0 24 24"> <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg><span>Pencegahan</span></div>
+<div class="kad kb" id="p2" style="left:560px"><svg viewBox="0 0 24 24"> <path d="M12 7v4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M14 9h-4" /> <path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" /> <path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16" /> </svg><span>Klinik gigi</span></div>
+<div class="kad kb" id="p3" style="left:90px"><svg viewBox="0 0 24 24"> <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /> </svg><span>Rutin kecil</span></div>
+<div class="kad kb" id="p4" style="left:560px"><svg viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span>Di rumah</span></div>
+<div class="hook" id="ingat">Ingat!</div><div id="hati"><svg viewBox="0 0 24 24"> <path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /> </svg></div>
+</div>
+<div class="lyr cam" id="camsub"><video id="subjek" class="lyr" src="assets/b2-subjek.webm" muted playsinline data-start="0" data-duration="44.4" data-track-index="1"></video></div>
+<div class="cap box" id="n0" data-track-kind="captions"><span class="sm"><span class="w" id="n0w0">untuk penjaga</span></span><span class="lg"><span class="w" id="n0w1">memberus</span></span></div>
+<div class="cap box" id="n1" data-track-kind="captions"><span class="lg"><span class="w" id="n1w0">gigi</span></span><span class="lg"><span class="w" id="n1w1">pesakit</span></span></div>
+<div class="cap box" id="n2" data-track-kind="captions"><span class="sm"><span class="w" id="n2w0">yang</span></span><span class="lg"><span class="w" id="n2w1">pertama</span></span></div>
+<div class="cap box" id="n3" data-track-kind="captions"><span class="sm"><span class="w" id="n3w0">berdiri</span> <span class="w" id="n3w1">di belakang</span></span><span class="lg"><span class="w" id="n3w2">pesakit</span></span></div>
+<div class="cap box" id="n4" data-track-kind="captions"><span class="sm"><span class="w" id="n4w0">untuk pesakit</span></span><span class="lg"><span class="w" id="n4w1">berkerusi</span></span><span class="lg"><span class="w" id="n4w2">roda</span></span></div>
+<div class="cap box" id="n5" data-track-kind="captions"><span class="sm"><span class="w" id="n5w0">yang</span></span><span class="lg"><span class="w" id="n5w1">kedua</span></span></div>
+<div class="cap box" id="n6" data-track-kind="captions"><span class="sm"><span class="w" id="n6w0">duduk di atas</span></span><span class="lg"><span class="w" id="n6w1">lantai</span></span></div>
+<div class="cap box" id="n7" data-track-kind="captions"><span class="sm"><span class="w" id="n7w0">yang</span></span><span class="lg"><span class="w" id="n7w1">ketiga</span></span></div>
+<div class="cap box" id="n8" data-track-kind="captions"><span class="sm"><span class="w" id="n8w0">baring atas</span></span><span class="lg"><span class="w" id="n8w1">lantai</span></span></div>
+<div class="cap box" id="n9" data-track-kind="captions"><span class="sm"><span class="w" id="n9w0">yang</span></span><span class="lg"><span class="w" id="n9w1">keempat</span></span></div>
+<div class="cap box" id="n10" data-track-kind="captions"><span class="sm"><span class="w" id="n10w0">baring atas</span></span><span class="lg"><span class="w" id="n10w1">katil</span></span><span class="lg"><span class="w" id="n10w2">atau sofa</span></span></div>
+<div class="cap box" id="n11" data-track-kind="captions"><span class="sm"><span class="w" id="n11w0">dan yang</span></span><span class="lg"><span class="w" id="n11w1">kelima</span></span></div>
+<div class="cap box" id="n12" data-track-kind="captions"><span class="sm"><span class="w" id="n12w0">baring atas</span></span><span class="lg"><span class="w" id="n12w1">kerusi</span></span><span class="lg"><span class="w" id="n12w2">khas</span></span></div>
+<div class="cap " id="n13" data-track-kind="captions"><span class="sm"><span class="w" id="n13w0">dapatkan rawatan</span></span><span class="lg"><span class="w" id="n13w1">pencegahan</span></span></div>
+<div class="cap " id="n14" data-track-kind="captions"><span class="sm"><span class="w" id="n14w0">di klinik</span> <span class="w" id="n14w1">pergigian yang</span></span><span class="lg"><span class="w" id="n14w2">berdekatan</span></span></div>
+<div class="cap " id="n15" data-track-kind="captions"><span class="sm"><span class="w" id="n15w0">serta</span></span><span class="lg"><span class="w" id="n15w1">ingat</span></span></div>
+<div class="cap " id="n16" data-track-kind="captions"><span class="sm"><span class="w" id="n16w0">penjagaan gigi</span> <span class="w" id="n16w1">yang baik</span></span><span class="lg"><span class="w" id="n16w2">bermula</span></span></div>
+<div class="cap " id="n17" data-track-kind="captions"><span class="sm"><span class="w" id="n17w0">dengan</span></span><span class="lg"><span class="w" id="n17w1">rutin</span></span><span class="lg"><span class="w" id="n17w2">kecil</span></span></div>
+<div class="cap " id="n18" data-track-kind="captions"><span class="sm"><span class="w" id="n18w0">yang dilakukan secara</span></span><span class="lg"><span class="w" id="n18w1">konsisten</span></span></div>
+<div class="cap " id="n19" data-track-kind="captions"><span class="lg"><span class="w" id="n19w0">di rumah</span></span></div>
+<div class="cap " id="n20" data-track-kind="captions"><span class="lg"><span class="w" id="n20w0">sama-sama</span></span></div>
+<div class="cap " id="n21" data-track-kind="captions"><span class="sm"><span class="w" id="n21w0">kita</span></span><span class="lg"><span class="w" id="n21w1">membantu</span></span></div>
+<div class="cap " id="n22" data-track-kind="captions"><span class="sm"><span class="w" id="n22w0">untuk</span></span><span class="lg"><span class="w" id="n22w1">meningkatkan</span></span></div>
+<div class="cap " id="n23" data-track-kind="captions"><span class="sm"><span class="w" id="n23w0">penjagaan</span></span><span class="lg"><span class="w" id="n23w1">kesihatan</span></span><span class="lg"><span class="w" id="n23w2">pergigian</span></span></div>
+<div class="cap " id="n24" data-track-kind="captions"><span class="sm"><span class="w" id="n24w0">yang baik bagi</span> <span class="w" id="n24w1">warga</span></span><span class="lg"><span class="w" id="n24w2">berkeperluan</span></span><span class="lg"><span class="w" id="n24w3">khas</span></span></div>
+<div class="lyr" id="rekap"><div class="lyr" id="rlatar"></div><div class="hook" id="rt">5 posisi khas</div>
+<div class="rek rk" id="r1" style="left:56px;top:420px"><img src="assets/gambar/pos1.jpg" alt=""><b>1</b></div>
+<div class="rek rk" id="r2" style="left:556px;top:420px"><img src="assets/gambar/pos2.jpg" alt=""><b>2</b></div>
+<div class="rek rk" id="r3" style="left:56px;top:760px"><img src="assets/gambar/pos3.jpg" alt=""><b>3</b></div>
+<div class="rek rk" id="r4" style="left:556px;top:760px"><img src="assets/gambar/pos4.jpg" alt=""><b>4</b></div>
+<div class="rek rk" id="r5" style="left:306px;top:1100px"><img src="assets/gambar/pos5.jpg" alt=""><b>5</b></div>
+</div>
+<div class="lyr" id="akhir"><svg id="tooth9" viewBox="0 0 180 200"><path d="M90 34C74 16 14 8 12 66C11 96 30 108 36 142C40 168 44 190 58 190C76 190 70 130 90 130C110 130 104 190 122 190C136 190 140 168 144 142C150 108 169 96 168 66C166 8 106 16 90 34Z" fill="#fff" stroke="#101a3a" stroke-width="7" stroke-linejoin="round"/><path d="M34 74C32 50 44 40 58 40" fill="none" stroke="#8fd0ee" stroke-width="9" stroke-linecap="round"/><path d="M58 92Q63 84 68 92M112 92Q117 84 122 92" fill="none" stroke="#101a3a" stroke-width="6" stroke-linecap="round"/><path d="M72 104Q90 124 108 104" fill="none" stroke="#101a3a" stroke-width="6" stroke-linecap="round"/></svg>
+<svg class="star" id="b1" viewBox="-50 -50 100 100" style="left:190.0px;top:410.0px;width:120px;height:120px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<svg class="star" id="b2" viewBox="-50 -50 100 100" style="left:765.0px;top:345.0px;width:150px;height:150px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<svg class="star" id="b3" viewBox="-50 -50 100 100" style="left:840.0px;top:680.0px;width:80px;height:80px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<svg class="star" id="b4" viewBox="-50 -50 100 100" style="left:182.0px;top:722.0px;width:76px;height:76px"><path d="M0-50C6-14 14-6 50 0C14 6 6 14 0 50C-6 14-14 6-50 0C-14-6-6-14 0-50Z"/></svg>
+<div class="hook" id="e1">Sama-sama</div><div class="hook" id="e2">jaga gigi</div><div class="hook" id="e3">warga berkeperluan khas</div></div>
+<div id="wipe" data-layout-allow-overflow></div><div id="tutup"></div>
+</div></div>
+<script>
+const tl=gsap.timeline({paused:true});
+const Y="#ffcf3f",W="#ffffff";
+const say=(id,t,end,key)=>{
+  tl.fromTo(id,{opacity:0,y:36,scale:.86,color:Y},{opacity:1,y:0,scale:1,duration:.15,ease:"back.out(2)"},t);
+  if(!key)tl.to(id,{color:W,duration:.08},end);
+};
+const show=(ids,a,b)=>{tl.set(ids,{opacity:0},0).set(ids,{opacity:1},a);if(b)tl.set(ids,{opacity:0},b);};
+const pop=(id,t,rot=-12)=>tl.fromTo(id,{scale:0,rotation:rot},{scale:1,rotation:0,duration:.34,ease:"back.out(2)"},t);
+const out=(id,t)=>tl.to(id,{y:-1000,duration:.24,ease:"power3.in"},t);
+const seg=(t,o,a,b,d)=>tl.set(".cam",{transformOrigin:o,scale:a+.14},t).to(".cam",{scale:a,duration:.4,ease:"expo.out"},t+.02).to(".cam",{scale:b,duration:d-.45,ease:"none"},t+.44);
+tl.set(".cam",{scale:1},0);
+show(["#dim","#camsub"],.7333,0);
+tl.set("#wipe",{x:-1700,skewX:-10},0);
+[.7333,5.267,23.367,41.8].forEach(t=>{
+  tl.fromTo("#wipe",{x:-1700},{x:0,duration:.16,ease:"power2.in",immediateRender:false},t-.17)
+    .to("#wipe",{x:1700,duration:.18,ease:"power2.out"},t+.01);
+  tl.set("#tutup",{opacity:1},t-.02).set("#tutup",{opacity:0},t+.012);
+});
+say("#n0w0",2.81,3.65,false);say("#n0w1",3.65,4.05,true);tl.set("#n0",{opacity:0},4.29);
+say("#n1w0",4.35,4.69,false);say("#n1w1",4.69,5.090000000000001,true);tl.set("#n1",{opacity:0},5.267);
+say("#n2w0",5.35,5.53,false);say("#n2w1",5.53,5.930000000000001,true);tl.set("#n2",{opacity:0},6.17);
+say("#n3w0",6.27,6.71,false);say("#n3w1",6.71,7.25,false);say("#n3w2",7.25,7.65,true);tl.set("#n3",{opacity:0},7.8);
+say("#n4w0",7.85,8.57,false);say("#n4w1",8.57,9.23,false);say("#n4w2",9.23,9.63,true);tl.set("#n4",{opacity:0},9.733);
+say("#n5w0",9.81,10.01,false);say("#n5w1",10.01,10.41,true);tl.set("#n5",{opacity:0},10.55);
+say("#n6w0",10.63,11.53,false);say("#n6w1",11.53,11.93,true);tl.set("#n6",{opacity:0},11.933);
+say("#n7w0",12.01,12.23,false);say("#n7w1",12.23,12.63,true);tl.set("#n7",{opacity:0},12.95);
+say("#n8w0",13.31,14.21,false);say("#n8w1",14.21,14.610000000000001,true);tl.set("#n8",{opacity:0},14.867);
+say("#n9w0",14.95,15.17,false);say("#n9w1",15.17,15.57,true);tl.set("#n9",{opacity:0},15.9);
+say("#n10w0",15.95,16.83,false);say("#n10w1",16.83,17.33,false);say("#n10w2",17.33,17.729999999999997,true);tl.set("#n10",{opacity:0},18.133);
+say("#n11w0",18.27,18.77,false);say("#n11w1",18.77,19.169999999999998,true);tl.set("#n11",{opacity:0},19.4);
+say("#n12w0",19.67,20.53,false);say("#n12w1",20.53,21.21,false);say("#n12w2",21.21,21.61,true);tl.set("#n12",{opacity:0},21.8);
+say("#n13w0",23.46,24.48,false);say("#n13w1",24.48,24.88,true);tl.set("#n13",{opacity:0},25.2);
+say("#n14w0",25.24,25.7,false);say("#n14w1",25.7,26.38,false);say("#n14w2",26.38,26.779999999999998,true);tl.set("#n14",{opacity:0},27.3);
+say("#n15w0",27.44,27.94,false);say("#n15w1",27.94,28.34,true);tl.set("#n15",{opacity:0},28.533);
+say("#n16w0",28.67,29.49,false);say("#n16w1",29.49,30.17,false);say("#n16w2",30.17,30.57,true);tl.set("#n16",{opacity:0},30.64);
+say("#n17w0",30.67,30.91,false);say("#n17w1",30.91,31.27,false);say("#n17w2",31.27,31.669999999999998,true);tl.set("#n17",{opacity:0},31.56);
+say("#n18w0",31.59,32.61,false);say("#n18w1",32.61,33.01,true);tl.set("#n18",{opacity:0},33.2);
+say("#n19w0",33.23,33.629999999999995,true);tl.set("#n19",{opacity:0},33.767);
+say("#n20w0",33.87,34.269999999999996,true);tl.set("#n20",{opacity:0},34.95);
+say("#n21w0",35.03,35.81,false);say("#n21w1",35.81,36.21,true);tl.set("#n21",{opacity:0},36.28);
+say("#n22w0",36.31,36.49,false);say("#n22w1",36.49,36.89,true);tl.set("#n22",{opacity:0},37.55);
+say("#n23w0",37.63,38.19,false);say("#n23w1",38.19,38.67,false);say("#n23w2",38.67,39.07,true);tl.set("#n23",{opacity:0},39.08);
+say("#n24w0",39.11,39.71,false);say("#n24w1",39.71,40.11,false);say("#n24w2",40.11,40.69,false);say("#n24w3",40.69,41.089999999999996,true);tl.set("#n24",{opacity:0},41.8);
+
+// tajuk
+seg(.7333,"50% 42%",1.02,1.0,4.5);
+show(["#t5","#t6"],.7333,5.267);
+pop("#t5",1.13,-30);tl.fromTo("#t6",{x:-1100},{x:0,duration:.34,ease:"expo.out"},1.5);
+tl.to("#t5",{scale:1.1,duration:.14,ease:"power2.out",yoyo:true,repeat:1},3.65);
+// lima posisi
+[[1,5.267,5.53,6.3,9.733],[2,9.733,10.01,10.55,11.933],[3,11.933,12.23,13.1,14.867],[4,14.867,15.17,15.86,18.133],[5,18.133,18.77,19.5,23.367]].forEach(([n,t0,tn,tg,te],i)=>{
+  seg(t0,"50% 40%",[1.08,1.16,1.08,1.16,1.1][i],[1.16,1.2,1.14,1.24,1.18][i],te-t0);
+  const g=["#g"+n,"#no"+n];
+  pop("#no"+n,tn,-40);
+  tl.fromTo("#g"+n,{scale:0,rotation:i%2?14:-14,y:200},{scale:1,rotation:i%2?2:-2,y:0,duration:.4,ease:"back.out(1.6)"},tg)
+    .to("#no"+n,{x:112-540,y:136-380,scale:.5,duration:.34,ease:"power3.inOut"},tg-.06);
+  show(g,t0,n<5?te:21.95);
+});
+tl.to("#g1",{scale:1.05,duration:.22,ease:"back.out(2.5)"},8.57).to("#g4",{scale:1.05,duration:.22,ease:"back.out(2.5)"},17.33).to("#g5",{scale:1.05,duration:.22,ease:"back.out(2.5)"},21.21);
+// rekap
+show(["#rekap"],21.7,23.367);
+tl.fromTo("#rlatar",{opacity:0},{opacity:1,duration:.2},21.7).fromTo("#rt",{y:-500},{y:0,duration:.3,ease:"expo.out"},21.75);
+[1,2,3,4,5].forEach((n,i)=>pop("#r"+n,21.85+i*.12,i%2?10:-10));
+// penutup: klinik, rutin, sama-sama
+tl.set("#camsub",{filter:"brightness(1.28)"},23.367);
+seg(23.367,"50% 42%",1.06,1.12,5.16);seg(28.533,"50% 42%",1.0,1.06,5.23);seg(33.767,"50% 42%",1.06,1.12,8);
+show(["#p1","#p2"],23.367,28.533);show(["#p3","#p4"],28.533,33.767);show(["#ingat"],27.44,28.533);show(["#hati"],33.767,41.8);
+const kad=(k,t,e)=>{tl.fromTo(k,{scale:0,y:120,rotation:-8,backgroundColor:Y},{scale:1,y:0,rotation:0,duration:.34,ease:"back.out(2)"},t).to(k,{backgroundColor:W,duration:.2},e);};
+kad("#p1",24.3,25.4);kad("#p2",25.5,27.2);out("#p1",27.3);out("#p2",27.32);
+tl.fromTo("#ingat",{scale:0,rotation:-10},{scale:1,rotation:-4,duration:.34,ease:"back.out(2.2)"},27.9);
+kad("#p3",30.91,33.0);kad("#p4",33.1,33.7);
+pop("#hati",33.87,-30);
+[36.49,38.19,40.11].forEach(t=>tl.to("#hati",{scale:1.14,duration:.14,ease:"power2.out",yoyo:true,repeat:1},t));
+// kad akhir
+show(["#akhir"],41.8,0);
+tl.fromTo("#tooth9",{scale:0,rotation:-25,transformOrigin:"50% 60%"},{scale:1,rotation:0,duration:.42,ease:"back.out(1.9)"},41.9)
+  .to("#tooth9",{rotation:5,duration:.3,ease:"sine.inOut",yoyo:true,repeat:3},42.7);
+tl.fromTo("#e1",{x:-1100},{x:0,duration:.34,ease:"expo.out"},42.0).fromTo("#e2",{x:1100},{x:0,duration:.34,ease:"expo.out"},42.32).fromTo("#e3",{y:80,opacity:0},{y:0,opacity:1,duration:.3,ease:"power2.out"},42.75);
+["#b1","#b2","#b3","#b4"].forEach((s,i)=>tl.fromTo(s,{scale:0,rotation:-60},{scale:1,rotation:0,duration:.3,ease:"back.out(2.5)"},42.6+i*.08));
+tl.set({},{},44.4);
+tl.set("#t6",{visibility:"hidden"},0).set("#t6",{visibility:"visible"},1.5);tl.set("#e1",{visibility:"hidden"},0).set("#e1",{visibility:"visible"},42.0);tl.set("#e2",{visibility:"hidden"},0).set("#e2",{visibility:"visible"},42.32);
+window.__timelines=window.__timelines||{};window.__timelines["root"]=tl;
+</script>
+</body></html>
